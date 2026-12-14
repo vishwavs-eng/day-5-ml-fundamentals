@@ -1,0 +1,32 @@
+# Comparison Summary - All 5 Proposals
+
+| Scenario | Approach | Data Needed | Metric | Build Time | Biggest Risk | Business Value |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. Customer Support Tickets | ML Classifier + Rule Routing | 5,000 labelled tickets | Accuracy 85%+, F1 0.82+ | 8 Days | Wrong routing, delay for customer | High |
+| 2. Invoice Data Extraction | OCR + LLM + Validation | 500 invoices from 20 vendors | Field Accuracy 95%+, Exact Match 90%+ | 12 Days | Wrong Amount / GST = money loss | High |
+| 3. HR Policy Q&A | RAG + LLM with Citations | Latest policy PDFs, Grade list | Faithfulness 0.90+, Relevancy 0.85+ | 10 Days | Hallucination - wrong policy answer | Medium |
+| 4. Personalised Email Drafts | LLM + CRM Data + Human Approval | CRM fields, Tone guide, 20 samples | Human Rating 4.2/5, Edit <30% | 6 Days | Wrong facts in email, Privacy | High |
+| 5. Duplicate Customer Records | Exact SQL + Fuzzy + Embeddings | 500 duplicate + 500 non-duplicate pairs | Precision 0.95+, Recall 0.90+ | 9 Days | Wrong merge = data loss | Medium |
+
+## Ranking: Easiest to Hardest to Deliver
+
+1. Proposal 4 - Easiest: Only 6 days, LLM does writing, human just approves. No heavy ML training.
+2. Proposal 1 - Easy: 8 days, simple ML model already gives 0.90 accuracy in experiment.
+3. Proposal 5 - Medium: 9 days, logic is clear but wrong merge is risky, needs careful testing.
+4. Proposal 3 - Hard: 10 days, RAG + access control + hallucination control is complex.
+5. Proposal 2 - Hardest: 12 days, money-related, needs 95%+ accuracy, every vendor format is different.
+
+## Human-in-the-Loop - Which Scenarios and Why?
+
+1. Proposal 1: Human reviews low-confidence tickets (<70%). Why? To avoid wrong team routing.
+2. Proposal 2: Human reviews invoices above Rs.50,000 and low-confidence. Why? Wrong amount means money loss.
+3. Proposal 3: HR reviews sensitive topics like termination, salary. Why? System should not answer sensitive HR issues.
+4. Proposal 4: Human approves EVERY email before sending. Why? LLM may add wrong price or promise.
+5. Proposal 5: Human reviews possible duplicates (85-99%). Why? Wrong merge will delete correct customer history.
+
+All 5 need human, but level is different. Proposal 4 needs human for every email, Proposal 1 needs human only for low-confidence.
+
+## Which Scenario Would I Build First?
+
+I would build Proposal 1 first.
+Reason: High business value, fastest visible result, and we already proved 0.90 accuracy. It saves 3-4 hours daily for support team from Day 1. Low risk compared to Proposal 2 and 5 where mistakes cost money/data.
